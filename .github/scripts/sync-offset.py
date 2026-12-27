@@ -21,6 +21,27 @@ for match in re.finditer(rb"<script([^>]*)>(.*?)</script>", app_html, re.S|re.I)
     command = ["node", "--check"] + (["--input-type=module"] if module else []) + ["-"]
     subprocess.run(command, input=code, check=True)
 expected = {"index.html": app_html}
+# Include application-local dependencies as well as the shared directory.
+# The Body Lab's Manifold JS/WASM must accompany the HTML, or fitting fails.
+for p in (source / app).rglob("*"):
+    if not p.is_file() or p.name == "index.html" and p.parent == source / app:
+        continue
+    rel = p.relative_to(source / app)
+    if any(part.startswith(".") for part in rel.parts):
+        continue
+    if rel.parts[0] == "shared":
+        raise SystemExit("App asset conflicts with shared resources: " + str(rel))
+    data = p.read_bytes()
+    if p.suffix == ".js":
+        data = data.replace(b"../shared/", b"./shared/")
+    expected[rel.as_posix()] = data
+if app == "body" and b"./vendor/manifold.js" in app_html:
+    for required in ("vendor/manifold.js", "vendor/manifold.wasm", "vendor/LICENSE"):
+        if required not in expected:
+            raise SystemExit("Missing solid fitting dependency: " + required)
+    if expected["vendor/manifold.wasm"][:4] != b"\0asm":
+        raise SystemExit("Invalid solid fitting WASM")
+
 for p in (source / "shared").rglob("*"):
     if p.is_file() and p.name != "shell.js":
         data = p.read_bytes()
@@ -32,6 +53,7 @@ for required in ("shared/bridge.js", "shared/photo.js", "shared/photo-studio.hdr
         raise SystemExit("Missing " + required)
 # Refuse to overwrite independent edits made directly to a mirror.
 manifest = dest / "offset-release.json"
+previous = {}
 if manifest.exists():
     previous = json.loads(manifest.read_text())
     for name, digest in previous.get("files", {}).items():
@@ -40,6 +62,8 @@ if manifest.exists():
             raise SystemExit(f"Standalone source diverged: {name}. Reconcile it with the canonical project before synchronization.")
 for f,data in expected.items():
     p=dest/f
+    if f not in previous.get("files", {}) and p.is_file() and p.read_bytes() != data:
+        raise SystemExit(f"Untracked asset collision: {f}. Reconcile before synchronization.")
     p.parent.mkdir(parents=True,exist_ok=True)
     p.write_bytes(data)
 # Keep previous mirrored assets from lingering; do not delete unknown local files.
@@ -48,7 +72,7 @@ if manifest.exists():
     previous=json.loads(manifest.read_text())
     for name in set(previous.get("files",{}))-set(expected):
         p=dest/name
-        if name.startswith("shared/") and ".." not in Path(name).parts and p.is_file():
+        if not Path(name).is_absolute() and ".." not in Path(name).parts and not any(part.startswith(".") for part in Path(name).parts) and p.is_file():
             p.unlink()
 manifest.write_text(json.dumps({"source":"Wastetoken/Offset-Works","commit":commit,"app":app,"files":{name:hashlib.sha256(data).hexdigest() for name,data in sorted(expected.items())}},indent=2)+"\n")
 print("Synced",app,commit,len(expected),"files")

@@ -30,6 +30,14 @@ for p in (source / "shared").rglob("*"):
 for required in ("shared/bridge.js", "shared/photo.js", "shared/photo-studio.hdr", "shared/photo-studio-LICENSE.txt"):
     if required not in expected:
         raise SystemExit("Missing " + required)
+# Refuse to overwrite independent edits made directly to a mirror.
+manifest = dest / "offset-release.json"
+if manifest.exists():
+    previous = json.loads(manifest.read_text())
+    for name, digest in previous.get("files", {}).items():
+        p = dest / name
+        if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != digest:
+            raise SystemExit(f"Standalone source diverged: {name}. Reconcile it with the canonical project before synchronization.")
 for f,data in expected.items():
     p=dest/f
     p.parent.mkdir(parents=True,exist_ok=True)

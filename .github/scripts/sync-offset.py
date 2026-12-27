@@ -1,6 +1,6 @@
 """Project the published suite into a standalone repository, keeping code identical except relative paths."""
 from pathlib import Path
-import subprocess, sys, json, hashlib
+import subprocess, sys, json, hashlib, re
 
 source, dest, app = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
 if app not in ("wheels", "body", "tunnel"):
@@ -12,6 +12,14 @@ if b"../shared/bridge.js" not in app_html or b"../shared/photo.js" not in app_ht
 app_html = app_html.replace(b"../shared/", b"./shared/")
 if not (b"<!doctype html>" in app_html[:100].lower() and b"</html>" in app_html[-200:].lower()):
     raise SystemExit("Invalid app entry point")
+# Fail the release rather than deploy a syntactically broken bundled app.
+for match in re.finditer(rb"<script([^>]*)>(.*?)</script>", app_html, re.S|re.I):
+    attrs, code = match.groups()
+    if b"src=" in attrs or not code.strip():
+        continue
+    module = b'type="module"' in attrs or b"type='module'" in attrs
+    command = ["node", "--check"] + (["--input-type=module"] if module else []) + ["-"]
+    subprocess.run(command, input=code, check=True)
 expected = {"index.html": app_html}
 for p in (source / "shared").rglob("*"):
     if p.is_file() and p.name != "shell.js":

@@ -1,0 +1,47 @@
+name: Synchronize Offset Works release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-offset.yml'
+      - '.github/scripts/sync-offset.py'
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: offset-standalone-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch published Offset Works
+        run: git clone --depth=1 --branch main https://github.com/Wastetoken/Offset-Works.git "$RUNNER_TEMP/offset-source"
+      - name: Project canonical app
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$GITHUB_REPOSITORY" in
+            Wastetoken/Offset-Works-Wheel-Studio) app=wheels ;;
+            Wastetoken/Offset-Body-Lab) app=body ;;
+            Wastetoken/Offset-Wind-Tunnel) app=tunnel ;;
+            *) echo "Unexpected repository"; exit 1 ;;
+          esac
+          python3 .github/scripts/sync-offset.py "$RUNNER_TEMP/offset-source" "$GITHUB_WORKSPACE" "$app"
+          node --check shared/bridge.js
+          node --check shared/photo.js
+          git add -- index.html shared offset-release.json
+          if git diff --cached --quiet; then
+            echo "Already synchronized"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync published Offset Works $(git -C "$RUNNER_TEMP/offset-source" rev-parse --short HEAD)"
+          git push origin HEAD:main

@@ -1,12 +1,12 @@
 {
   "source": "Wastetoken/Offset-Works",
-  "commit": "0e42d25b548b40fdde2aaadc3ab059db3ac1fb9c",
+  "commit": "41198b53186cbca68e4fb3bdb73d9a6717922a06",
   "app": "wheels",
   "files": {
     "index.html": "f32db41508909902e98bba41f5e279ce5ad59718246fccb3caa87c41fee8f02f",
     "shared/bridge.js": "5ef47547478f9bb2b256e8f030ae50c87d6e0ed2ef264c637e66693b20b6846a",
     "shared/photo-studio-LICENSE.txt": "f02531658928f7c4ff4d1a298ef91b2938302907c20c2fe9171702398d5d660f",
     "shared/photo-studio.hdr": "6ef28f78bc80056ef6fc4d15c5e730be81b61a3c7ae48bc5d8d33dc522d2b1de",
-    "shared/photo.js": "ee66fba0a8788caf69567f687377af10c5bed0a59689c8d1afb6b3f7581a724d"
+    "shared/photo.js": "3429f66b1ad4a767027a95dcdbaad535b1f8e7339e0505ad18aa404706401c75"
   }
 }

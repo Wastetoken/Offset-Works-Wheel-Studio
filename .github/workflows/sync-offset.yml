@@ -36,6 +36,7 @@ jobs:
           python3 .github/scripts/sync-offset.py "$RUNNER_TEMP/offset-source" "$GITHUB_WORKSPACE" "$app"
           node --check shared/bridge.js
           node --check shared/photo.js
+          if test -f shared/mobile.js; then node --check shared/mobile.js; fi
           git add -A -- .
           if git diff --cached --quiet; then
             echo "Already synchronized"

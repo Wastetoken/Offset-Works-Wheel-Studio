@@ -51,6 +51,10 @@ for p in (source / "shared").rglob("*"):
 for required in ("shared/bridge.js", "shared/photo.js", "shared/photo-studio.hdr", "shared/photo-studio-LICENSE.txt"):
     if required not in expected:
         raise SystemExit("Missing " + required)
+# Validate shared responsive assets whenever the HTML references them.
+for name in ("shared/mobile.css", "shared/mobile.js"):
+    if name.encode() in app_html and name not in expected:
+        raise SystemExit("Missing mobile resource: " + name)
 # Refuse to overwrite independent edits made directly to a mirror.
 manifest = dest / "offset-release.json"
 previous = {}

@@ -1,15 +1,16 @@
 {
   "source": "Wastetoken/Offset-Works",
-  "commit": "c7a3d8be4ade86cfec4a7da08716027e5abdcf21",
+  "commit": "d793a1bfeb26a20c66ca9c868a62554d6e52a4b0",
   "app": "wheels",
   "files": {
-    "index.html": "baabedb392dcdd3483a3c62783954d0feba5c616dea67e4e44f96590f43ea6c2",
+    "index.html": "8d18ec7cee6c9e47f9f29bba6fa3b27c88cc4d54ef3ae00acd9d952ba10fe3aa",
     "shared/bridge.js": "5ef47547478f9bb2b256e8f030ae50c87d6e0ed2ef264c637e66693b20b6846a",
     "shared/mobile.css": "c71e649282234119a267bd12d4f18bf7627bd3187eb5ca115fbb900c799878ad",
     "shared/mobile.js": "484a13606104a5acd275e7fb18569f0c2b0c570b2e874e2f6b29059563e91cd5",
     "shared/photo-studio-LICENSE.txt": "f02531658928f7c4ff4d1a298ef91b2938302907c20c2fe9171702398d5d660f",
     "shared/photo-studio.hdr": "6ef28f78bc80056ef6fc4d15c5e730be81b61a3c7ae48bc5d8d33dc522d2b1de",
     "shared/photo.js": "ae2a6f29caf902106508a1573560e4dc14b2b2635f2d49d960626d2c18e3fdfa",
-    "tire.js": "f038b2d5e0a35551f89c6d8fe30c03d4a70e315007939ad8f05a29006e5a57f7"
+    "tire.js": "f038b2d5e0a35551f89c6d8fe30c03d4a70e315007939ad8f05a29006e5a57f7",
+    "asset-library.js": "a673b0300a94f2d698a090cb8130daf5400b401a405fb5943b0577b86dfb6279"
   }
 }

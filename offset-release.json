@@ -1,19 +1,20 @@
 {
   "source": "Wastetoken/Offset-Works",
-  "commit": "5f7102df76e261bef0e046dac82ffc2d67bfb9ce",
+  "commit": "ab87f94ea01a6d513ecaa37a12d5cfe56d45dbdc",
   "app": "wheels",
   "files": {
     "asset-library.js": "5ffd7dc682b397403aa8762540eddb2b0908fa45e3d08b1b3d6a975640540c37",
     "draco/LICENSE": "d3709b0fb4b8a94bbb1d02b8a2e484f258b0d9c5c5a01f940391f3fe662cd1a4",
     "draco/draco_decoder.wasm": "a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac",
     "draco/draco_wasm_wrapper.js": "8bb2952d2ba7d67e1414f8df819410cb0434a666be53f671fff75f68843d76f6",
-    "index.html": "8d18ec7cee6c9e47f9f29bba6fa3b27c88cc4d54ef3ae00acd9d952ba10fe3aa",
+    "index.html": "23ca88274a00f6d9491e41440030d7f001417dc313bbec411c966b3dba1ae71e",
     "shared/bridge.js": "5ef47547478f9bb2b256e8f030ae50c87d6e0ed2ef264c637e66693b20b6846a",
+    "shared/diagnostics.js": "f67878a914f14f4911047189cf20d4b11bb0f2961a655b51d5bf45ad3565285c",
     "shared/mobile.css": "c71e649282234119a267bd12d4f18bf7627bd3187eb5ca115fbb900c799878ad",
     "shared/mobile.js": "484a13606104a5acd275e7fb18569f0c2b0c570b2e874e2f6b29059563e91cd5",
     "shared/photo-studio-LICENSE.txt": "f02531658928f7c4ff4d1a298ef91b2938302907c20c2fe9171702398d5d660f",
     "shared/photo-studio.hdr": "6ef28f78bc80056ef6fc4d15c5e730be81b61a3c7ae48bc5d8d33dc522d2b1de",
-    "shared/photo.js": "ae2a6f29caf902106508a1573560e4dc14b2b2635f2d49d960626d2c18e3fdfa",
+    "shared/photo.js": "3f088ca7ac0559578dd542fdae708189dee72925f94d7d37a51728923d1e301d",
     "tire.js": "f038b2d5e0a35551f89c6d8fe30c03d4a70e315007939ad8f05a29006e5a57f7"
   }
 }

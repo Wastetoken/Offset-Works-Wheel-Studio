@@ -1,6 +1,6 @@
 {
   "source": "Wastetoken/Offset-Works",
-  "commit": "5eb30f089b3b8e700840d6eff869a915cc90a02b",
+  "commit": "38d1ea75d43eb2dea2c0d41c002a22780bace510",
   "app": "wheels",
   "files": {
     "asset-library.js": "22d7844a517ed26c90298cd10a12499017d7e339533ca995506dd5503903802c",
@@ -9,7 +9,7 @@
     "draco/draco_wasm_wrapper.js": "8bb2952d2ba7d67e1414f8df819410cb0434a666be53f671fff75f68843d76f6",
     "index.html": "2e32fefd97c6add64645732c70694e4ac13ae2ee6a666613370a05e77f901587",
     "shared/bridge.js": "5ef47547478f9bb2b256e8f030ae50c87d6e0ed2ef264c637e66693b20b6846a",
-    "shared/diagnostics.js": "d338101d49d9559d9889932ab8d1d017e3a95b8a1d6a74ffb2c6ee4e907cd13f",
+    "shared/diagnostics.js": "71a55a0381d816e3cb48c02d759e9a13cb08db4393a3f3584bbe1451df1a9812",
     "shared/mobile.css": "c71e649282234119a267bd12d4f18bf7627bd3187eb5ca115fbb900c799878ad",
     "shared/mobile.js": "484a13606104a5acd275e7fb18569f0c2b0c570b2e874e2f6b29059563e91cd5",
     "shared/photo-studio-LICENSE.txt": "f02531658928f7c4ff4d1a298ef91b2938302907c20c2fe9171702398d5d660f",
